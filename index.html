@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Watch NEW Youtube Video Huge Updates</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="float-container" id="santaBox"></div>
+
+<div class="page-border">
+     <div class="top-teaser">NEW <span class="red-glow">SOCIAL SITE </span><span class="blue-flash">JUST LAUNCHED!</span></div>
+
+     <div class="cta-top">Invitation by Troy Pringle &middot; <span class="red-glow">Free to join</span> <a class="gift-link" href="https://sociacentral.com/ticket-invite/troypringle/youtube" target="_blank"><img src="img/gift.png" alt="Christmas gift"></a> <span class="click-hint">Click to open your SociaCenter Present</span></div>
+
+     <div class="spacer-between"></div>
+   <div class="video-container-box">
+        <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/dyBSN6hUV7Q?rel=0&modestbranding=1&controls=1&showinfo=0&iv_load_policy=3&playsinline=1&enablejsapi=1" frameborder="0" allowfullscreen></iframe>
+        </div>
+
+        <div class="touch-shield"></div>
+
+        <div class="video-cta-overlay">
+            <a href="https://sociacentral.com/ticket-invite/troypringle/youtube" target="_blank">JOIN SOCIACENTER NOW — <span class="white">STOP</span> <span class="blue-glow">FACEBOOK JAIL</span></a>
+        </div>
+    </div>
+
+    <div class="cta-bottom"><span class="red-glow">Earn Ad Revenue and site upgrades</span> from all your friends that join &mdash; <span class="blue-flash slow">FREE to YOU.</span> Talk about a Christmas <span class="red-glow">GIFT!</span> <a class="gift-link big" href="https://sociacentral.com/ticket-invite/troypringle/youtube" target="_blank"><img src="img/gift.png" alt="Christmas gift"></a> <span class="click-hint">Click to open your SociaCenter Present</span></div>
+</div>
+
+<script>
+    // 1. URL PARAMETER LOGIC (Existing)
+    (function() {
+        var params = window.location.search;
+        if (params) {
+            var links = document.getElementsByTagName('a');
+            for (var i = 0; i < links.length; i++) {
+                if(links[i].href.indexOf('aimatrixspillover') !== -1) {
+                    var sep = links[i].href.indexOf('?') !== -1 ? '&' : '?';
+                    links[i].href += sep + params.substring(1);
+                }
+            }
+        }
+    })();
+
+    // 2. IMAGE ROTATION + TRANSITION BOOST
+    (function() {
+        const santaBox = document.getElementById('santaBox');
+        let count = 1;
+
+        setInterval(() => {
+            count = (count % 7) + 1;
+
+            // Apply a quick scale effect to "boost" the transition
+            santaBox.style.transform += " scale(1.15)";
+
+            setTimeout(() => {
+                santaBox.style.backgroundImage = `var(--santa-${count})`;
+                // Reset scale after the image swaps
+                santaBox.style.transform = santaBox.style.transform.replace(" scale(1.15)", "");
+            }, 150);
+
+        }, 10000);
+    })();
+    // 3. SANTA STEPS ASIDE WHILE THE VIDEO PLAYS
+    (function() {
+        const iframe = document.querySelector('.video-wrapper iframe');
+        if (!iframe) return;
+        window.addEventListener('message', function(e) {
+            if (e.source !== iframe.contentWindow) return;
+            if (e.origin !== 'https://www.youtube.com' && e.origin !== 'https://www.youtube-nocookie.com') return;
+            let data;
+            try { data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (err) { return; }
+            if (!data || typeof data !== 'object') return;
+            if (data.event === 'onStateChange') {
+                // 1 = playing, 2 = paused, 0 = ended, 3 = buffering
+                var playing = data.info === 1 || data.info === 3;
+                document.body.classList.toggle('video-playing', playing);
+                if (playing) startJingle(); else stopJingle();
+            }
+        });
+
+        // If someone clicks inside the video (e.g. a tap on the player),
+        // move Santa out of the way right away, before YouTube answers.
+        var box = document.querySelector('.video-wrapper');
+        if (box) {
+            box.addEventListener('pointerdown', function() {
+                document.body.classList.add('video-playing');
+                startJingle();
+            });
+        }
+    })();
+
+    // 4. SLEIGH-BELL JINGLE (soft, loops quietly in the background)
+    var jingle = null;
+    function startJingle() {
+        if (!jingle) {
+            jingle = new Audio('img/jingle.mp3');
+            jingle.loop = true;
+            jingle.volume = 0.25;
+            jingle.preload = 'auto';
+        }
+        var p = jingle.play();
+        if (p && p.catch) p.catch(function() {});
+    }
+    function stopJingle() {
+        if (jingle) { jingle.pause(); }
+    }
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // 1. Grab the TID from YOUR URL bar
+    const urlParams = new URLSearchParams(window.location.search);
+    const tidValue = urlParams.get('TID');
+
+    // 2. If a TID exists, find every HBA link and update it
+    if (tidValue) {
+        document.querySelectorAll('a[href*="thehba.app"]').forEach(link => {
+            // Check if TID is already there to avoid double-adding
+            if (!link.href.includes('TID=')) {
+                const separator = link.href.includes('?') ? '&' : '?';
+                link.href = link.href + separator + 'TID=' + tidValue;
+            }
+        });
+        console.log("Tracking injected: " + tidValue);
+    }
+});
+</script>
+
+</body>
+</html>
