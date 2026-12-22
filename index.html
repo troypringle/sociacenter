@@ -99,8 +99,8 @@
     // softer still while the video plays. Browsers block audio until the
     // first tap/click, so it also starts on the first interaction.
     var jingle = null;
-    var JINGLE_SOFT = 0.10;     // normal level
-    var JINGLE_UNDER_VIDEO = 0.05; // while the video is playing
+    var JINGLE_SOFT = 0.20;     // normal level
+    var JINGLE_UNDER_VIDEO = 0.10; // while the video is playing
     function getJingle() {
         if (!jingle) {
             jingle = new Audio('img/jingle.mp3');
