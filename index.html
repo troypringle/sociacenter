@@ -79,7 +79,7 @@
                 // 1 = playing, 2 = paused, 0 = ended, 3 = buffering
                 var playing = data.info === 1 || data.info === 3;
                 document.body.classList.toggle('video-playing', playing);
-                if (playing) startJingle(); else stopJingle();
+                softenJingle(playing);
             }
         });
 
@@ -89,26 +89,50 @@
         if (box) {
             box.addEventListener('pointerdown', function() {
                 document.body.classList.add('video-playing');
-                startJingle();
+                softenJingle(true);
             });
         }
     })();
 
-    // 4. SLEIGH-BELL JINGLE (soft, loops quietly in the background)
+    // 4. SLEIGH-BELL JINGLE
+    // Starts on its own when the page opens (soft) and keeps playing
+    // softer still while the video plays. Browsers block audio until the
+    // first tap/click, so it also starts on the first interaction.
     var jingle = null;
-    function startJingle() {
+    var JINGLE_SOFT = 0.10;     // normal level
+    var JINGLE_UNDER_VIDEO = 0.05; // while the video is playing
+    function getJingle() {
         if (!jingle) {
             jingle = new Audio('img/jingle.mp3');
             jingle.loop = true;
-            jingle.volume = 0.15;
             jingle.preload = 'auto';
+            jingle.volume = JINGLE_SOFT;
         }
-        var p = jingle.play();
+        return jingle;
+    }
+    function startJingle() {
+        var j = getJingle();
+        j.volume = document.body.classList.contains('video-playing') ? JINGLE_UNDER_VIDEO : JINGLE_SOFT;
+        var p = j.play();
         if (p && p.catch) p.catch(function() {});
     }
-    function stopJingle() {
-        if (jingle) { jingle.pause(); }
+    function softenJingle(under) {
+        if (!jingle) return;
+        jingle.volume = under ? JINGLE_UNDER_VIDEO : JINGLE_SOFT;
+        if (jingle.paused) startJingle();
     }
+    // Start on page load...
+    startJingle();
+    // ...and again on the first tap/click/key if the browser blocked it.
+    function kickJingle() {
+        if (!jingle || jingle.paused) startJingle();
+    }
+    window.addEventListener('pointerdown', kickJingle, {passive: true});
+    window.addEventListener('keydown', kickJingle, {passive: true});
+    window.addEventListener('touchstart', kickJingle, {passive: true});
+    document.addEventListener('visibilitychange', function() {
+        if (!document.hidden && jingle && jingle.paused) startJingle();
+    });
 </script>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
